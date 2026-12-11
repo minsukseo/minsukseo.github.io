@@ -261,51 +261,6 @@
             .pair-images img { height: auto; width: 100%; max-width: 100%; }
         }
 
-        /* SLIDER STYLES */
-        .tem-slider {
-            position: relative;
-            max-width: 520px;
-            margin: 25px auto 0 auto;
-        }
-
-        .tem-slide-container {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            border: 1px solid #e0e0e0;
-            background: #f9f9f9;
-            padding: 10px;
-            transition: opacity 0.3s ease-in-out;
-            opacity: 1;
-        }
-
-        .tem-slide-container.fade-out {
-            opacity: 0;
-        }
-
-        .img-grid {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .img-grid img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-            border: 1px solid #eee;
-        }
-
-        .img-grid.single img {
-            max-width: 100%;
-        }
-
-        .img-grid.dual img {
-            width: 50%;
-        }
-
         .tem-caption {
             font-size: 0.8rem;
             color: #666;
@@ -314,35 +269,6 @@
             text-align: justify;
             transition: opacity 0.3s ease-in-out;
         }
-
-        .arrow-btn {
-            position: absolute;
-            top: 40%;
-            transform: translateY(-50%);
-            font-size: 1.8rem;
-            font-weight: 300;
-            background: rgba(255, 255, 255, 0.85);
-            color: #333;
-            border: none;
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-            transition: 0.2s;
-            z-index: 10;
-        }
-
-        .arrow-btn:hover {
-            background: rgba(255, 255, 255, 1);
-            color: #000;
-        }
-
-        #prevBtn { left: -18px; }
-        #nextBtn { right: -18px; }
 
         @media (max-width: 900px) {
             .wrapper { flex-direction: column; }
@@ -357,8 +283,6 @@
             .main-content { padding: 35px; }
             h2 { font-size: 1.15rem; }
             .skills-container { grid-template-columns: 1fr; }
-            #prevBtn { left: 5px; }
-            #nextBtn { right: 5px; }
         }
 
         @media (max-width: 600px) {
@@ -481,125 +405,8 @@
                     </figure>
                 </div>
 
-                <!-- SLIDER -->
-                <div class="tem-slider" id="slider">
-                    <div id="slideContainer" class="tem-slide-container">
-                        <div id="imgGrid" class="img-grid dual">
-                            <img id="img1" src="Fusion.png" alt="Nuclear Fusion Surface Analysis">
-                            <img id="img2" src="Fusiontem.png" alt="Nuclear Fusion TEM Analysis">
-                        </div>
-                    </div>
-
-                    <button id="prevBtn" class="arrow-btn">&#8249;</button>
-                    <button id="nextBtn" class="arrow-btn">&#8250;</button>
-
-                    <p id="temCaption" class="tem-caption">
-                        Tungsten plasma-facing material response under high heat flux conditions: Surface morphology deformation (left) paired with cross-sectional TEM microstructural analysis (right).
-                    </p>
-                </div>
             </section>
 
-            <script>
-                const slides = [
-                    {
-                        type: "dual",
-                        images: ["Fusion.png", "Fusiontem.png"],
-                        caption: `Tungsten plasma-facing material response under high heat flux conditions: Surface morphology deformation (left) paired with cross-sectional TEM microstructural analysis (right).`
-                    },
-                    {
-                        type: "single",
-                        images: ["hbntem.png"],
-                        caption: `Cross-sectional TEM analysis of h-BN ultrathin films showing the evolution of microstructure with substrate temperature at 50, 450, and 850 °C.`
-                    },
-                    {
-                        type: "single",
-                        images: ["thinfilm samples.png"],
-                        caption: `Photograph of hBN thin films deposited on stainless steel and silicon substrates inside a sputter chamber</strong>.`
-                    },
-                    {
-                        type: "dual",
-                        images: ["FIB.png", "FIBTOP.png"],
-                        caption: `Focused Ion Beam (FIB) dual-view analysis: Cross-sectional 100nm-thin lamella preparation for (left) TEM analysis alongside (right) top-view.`
-                    },
-                    {
-                        type: "dual",
-                        images: ["XAS.png", "md.png"],
-                        caption: `(left) X-ray absorption spectroscopy (XAS) tracking structural order, and (right) radiation defect evolution in 2D h-BN under Ar ion bombardment.`
-                    },
-                    {
-                        type: "dual",
-                        images: ["sputter.png", "depo.png"],
-                        caption: `Magnetron sputtering deposition configuration and thin film synthesis setup. Represents hardware and process engineering capabilities for advanced materials.`
-                    }
-                ];
-
-                let currentIndex = 0;
-
-                const slideContainer = document.getElementById("slideContainer");
-                const imgGrid = document.getElementById("imgGrid");
-                const img1 = document.getElementById("img1");
-                const img2 = document.getElementById("img2");
-                const temCaption = document.getElementById("temCaption");
-                const prevBtn = document.getElementById("prevBtn");
-                const nextBtn = document.getElementById("nextBtn");
-                const slider = document.getElementById("slider");
-
-                function updateSlide(newIndex) {
-                    slideContainer.classList.add("fade-out");
-                    temCaption.style.opacity = 0;
-
-                    setTimeout(() => {
-                        currentIndex = newIndex;
-                        const currentSlide = slides[currentIndex];
-
-                        if (currentSlide.type === "dual") {
-                            imgGrid.className = "img-grid dual";
-                            img1.src = currentSlide.images[0];
-                            img2.src = currentSlide.images[1];
-                            img2.style.display = "block";
-                        } else {
-                            imgGrid.className = "img-grid single";
-                            img1.src = currentSlide.images[0];
-                            img2.style.display = "none";
-                        }
-
-                        temCaption.innerHTML = currentSlide.caption;
-
-                        slideContainer.classList.remove("fade-out");
-                        temCaption.style.opacity = 1;
-                    }, 250);
-                }
-
-                prevBtn.addEventListener("click", () => {
-                    let newIndex = (currentIndex - 1 + slides.length) % slides.length;
-                    updateSlide(newIndex);
-                });
-
-                nextBtn.addEventListener("click", () => {
-                    let newIndex = (currentIndex + 1) % slides.length;
-                    updateSlide(newIndex);
-                });
-
-                let startX = 0;
-                slider.addEventListener("touchstart", (e) => {
-                    startX = e.touches[0].clientX;
-                });
-
-                slider.addEventListener("touchend", (e) => {
-                    let endX = e.changedTouches[0].clientX;
-                    let diff = endX - startX;
-
-                    if (Math.abs(diff) > 50) {
-                        let newIndex = currentIndex;
-                        if (diff < 0) {
-                            newIndex = (currentIndex + 1) % slides.length;
-                        } else {
-                            newIndex = (currentIndex - 1 + slides.length) % slides.length;
-                        }
-                        updateSlide(newIndex);
-                    }
-                });
-            </script>
 
             <section id="publications">
                 <h2>Publications</h2>
